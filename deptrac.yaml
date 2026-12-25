@@ -1,0 +1,45 @@
+# Deptrac module boundary rules (BKL-5, ADR-001)
+# Enforces the modular monolith dependency direction.
+# Crucially: Catalog MUST NOT depend on Booking.
+deptrac:
+  paths:
+    - ./src
+  exclude_files:
+    - '#src/Kernel\.php#'
+  layers:
+    - name: Identity
+      collectors:
+        - type: classLike
+          value: ^App\\Identity\\.*
+    - name: Catalog
+      collectors:
+        - type: classLike
+          value: ^App\\Catalog\\.*
+    - name: Booking
+      collectors:
+        - type: classLike
+          value: ^App\\Booking\\.*
+    - name: Notification
+      collectors:
+        - type: classLike
+          value: ^App\\Notification\\.*
+    - name: Shared
+      collectors:
+        - type: classLike
+          value: ^App\\Shared\\.*
+  ruleset:
+    Shared: []
+    Identity:
+      - Shared
+    Catalog:
+      - Shared
+      - Identity
+    Booking:
+      - Shared
+      - Identity
+      - Catalog
+    Notification:
+      - Shared
+      - Identity
+      - Catalog
+      - Booking

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page Not Found{% endblock %}
+
+{% block body %}
+    <section class="card error-card">
+        <p class="error-code">404</p>
+        <h1>Page not found</h1>
+        <p style="color: var(--color-muted);">
+            The page you are looking for does not exist or may have been moved.
+        </p>
+        <div class="actions" style="justify-content: center; margin-top: 1.5rem;">
+            <a class="btn btn-primary" href="{{ path('app_home') }}">Back to Home</a>
+        </div>
+    </section>
+{% endblock %}

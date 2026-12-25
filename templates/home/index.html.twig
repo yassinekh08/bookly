@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block body %}
+    <section class="card hero">
+        <span class="badge">Sprint 0 · Foundation Ready</span>
+        <h1>Book appointments without the back-and-forth.</h1>
+        <p>
+            Bookly is an online appointment booking platform built with PHP 8.3, Symfony 7.4,
+            Doctrine ORM, and PostgreSQL using a modular monolith architecture.
+        </p>
+        <div class="actions">
+            <a class="btn btn-primary" href="{{ path('app_health') }}">Check System Health</a>
+        </div>
+    </section>
+
+    <section class="grid" aria-label="Platform modules">
+        <article class="card">
+            <h2 style="margin-top: 0; font-size: 1.1rem;">Identity</h2>
+            <p style="margin-bottom: 0; color: var(--color-muted);">Accounts, roles, verification, and password resets (Sprint 1).</p>
+        </article>
+        <article class="card">
+            <h2 style="margin-top: 0; font-size: 1.1rem;">Catalog</h2>
+            <p style="margin-bottom: 0; color: var(--color-muted);">Providers, services, working hours, and public search (Sprint 2).</p>
+        </article>
+        <article class="card">
+            <h2 style="margin-top: 0; font-size: 1.1rem;">Booking</h2>
+            <p style="margin-bottom: 0; color: var(--color-muted);">Availability engine, concurrency-safe booking, and workflow (Sprint 3).</p>
+        </article>
+        <article class="card">
+            <h2 style="margin-top: 0; font-size: 1.1rem;">Notification</h2>
+            <p style="margin-bottom: 0; color: var(--color-muted);">Async emails, reminders, in-app alerts, and .ics export (Sprint 4).</p>
+        </article>
+    </section>
+{% endblock %}

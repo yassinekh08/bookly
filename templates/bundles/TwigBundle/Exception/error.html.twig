@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Error {{ status_code }}{% endblock %}
+
+{% block body %}
+    <section class="card error-card">
+        <p class="error-code">{{ status_code }}</p>
+        <h1>{{ status_text }}</h1>
+        <p style="color: var(--color-muted);">
+            Unable to complete this request right now.
+        </p>
+        <div class="actions" style="justify-content: center; margin-top: 1.5rem;">
+            <a class="btn btn-primary" href="{{ path('app_home') }}">Back to Home</a>
+        </div>
+    </section>
+{% endblock %}

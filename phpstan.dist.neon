@@ -1,0 +1,17 @@
+# PHPStan configuration (BKL-5)
+# Current level: 6 (Sprint 0 baseline)
+# Upgrade roadmap:
+#   - Sprint 1–2: reach level 7 once Identity & Catalog entities/DTOs are typed
+#   - Sprint 3+:  target level 8 (matches Definition of Done)
+includes:
+    - vendor/phpstan/phpstan-doctrine/extension.neon
+    - vendor/phpstan/phpstan-symfony/extension.neon
+
+parameters:
+    level: 6
+    paths:
+        - src
+        - tests
+    excludePaths:
+        - tests/bootstrap.php
+    treatPhpDocTypesAsCertain: false
