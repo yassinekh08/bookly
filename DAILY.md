@@ -12,5 +12,11 @@ Template:
 ## 2026-12-25 (Sprint 0 — Day 1)
 
 - **Yesterday:** First day on Bookly! Read the Sprint Plan and engineering skill guide.
-- **Today:** Complete Sprint 0 foundation (BKL-1 through BKL-7): Symfony 7.4 skeleton, Docker environment, CI pipeline, contribution guide, ERD + ADR-001, PHPStan + Deptrac, `/health` endpoint + JSON logging + error pages, and Twig base layout.
-- **Blockers:** Start Docker Desktop locally when ready to run `make up` and verify PostgreSQL live.
+- **Today:** Started the four Docker services, verified the home and health pages, and ran the local quality checks. Fixed the duplicate database service and made the PHPUnit target select the test environment.
+- **Blockers:** GitHub remote/CI and Jira ticket updates still need account access.
+
+## Sprint 0 Retrospective
+
+- **Went well:** The app and database ran locally, the health endpoint returned database status, and the local quality checks passed.
+- **Went badly:** Docker initially hit a transient Alpine DNS failure; local port 5432 was already occupied; PHPUnit initially inherited `APP_ENV=dev`.
+- **One thing to change for Sprint 1:** Run the documented setup and quality checks early, and verify environment and port settings before starting feature work.

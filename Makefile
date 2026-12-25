@@ -39,7 +39,7 @@ migrate: ## Run database migrations
 	$(PHP) bin/console doctrine:migrations:migrate --no-interaction
 
 test: ## Run PHPUnit test suite
-	$(PHP) vendor/bin/phpunit
+	$(COMPOSE) exec -e APP_ENV=test php vendor/bin/phpunit
 
 phpstan: ## Run PHPStan static analysis
 	$(PHP) vendor/bin/phpstan analyse --memory-limit=512M
